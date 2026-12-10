@@ -1,0 +1,33 @@
+<!DOCTYPE html> 
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kako!</title>
+    <meta name="description" content="Escreva de um jeito totalmente novo e 100% grátis!" />
+    <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/Kj7ntTW0/Picsart-26-12-09-01-53-36-447.jpg" />
+    <link rel="alternate icon" href="https://i.postimg.cc/Kj7ntTW0/Picsart-26-12-09-01-53-36-447.jpg" />
+    <link rel="stylesheet" href="temas.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main id="editor-container">
+        <div id="doc-flow" class="doc-flow" contenteditable="true" data-placeholder="Digite aqui..."></div>
+    </main>
+
+    <div id="format-toolbar" class="no-print" role="toolbar" aria-label="Formatação de texto">
+        <button type="button" class="fmt-btn fmt-bold" data-fmt="bold" title="Negrito">B</button>
+        <button type="button" class="fmt-btn fmt-italic" data-fmt="italic" title="Itálico">I</button>
+        <button type="button" class="fmt-btn fmt-underline" data-fmt="underline" title="Sublinhado">A</button>
+        <button type="button" class="fmt-btn fmt-strike" data-fmt="strike" title="Tachado">S</button>
+        <button type="button" class="fmt-btn fmt-toggle-bold" data-fmt="toggle-bold" title="Alternar negrito" aria-pressed="false">T</button>
+    </div>
+
+   <script src="temas.js"></script>
+   <script src="interpretador.js"></script>
+   <script src="script.js"></script>
+   <script src="documentos_salvos.js"></script>
+   <script type="module" src="auth.js"></script>
+   <script type="module" src="nuvem.js"></script>
+</body>
+</html>

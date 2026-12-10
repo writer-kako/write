@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conta - Calês (Calish)</title>
+    <link rel="stylesheet" href="temas.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .auth-wrapper {
+            max-width: 420px;
+            margin: 24px auto;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--toolbar-bg);
+            box-shadow: var(--toolbar-shadow);
+        }
+        .auth-title {
+            margin: 0 0 6px;
+            font-size: 16pt;
+            color: var(--h1-color);
+            border: none;
+            text-align: left;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+        .auth-subtitle {
+            margin: 0 0 14px;
+            font-size: 9.5pt;
+            color: var(--text-muted);
+        }
+        .auth-google-btn {
+            width: 100%;
+            height: 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            font-size: 9.5pt;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+        .auth-google-btn:active {
+            background: var(--btn-active-bg);
+        }
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 4px 0 14px;
+            color: var(--text-muted);
+            font-size: 8.5pt;
+        }
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+        .auth-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .auth-tab-btn {
+            flex: 1;
+            height: 36px;
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            font-size: 9.5pt;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .auth-tab-btn.active {
+            border-color: var(--highlight-border);
+            background: var(--highlight-bg);
+            color: var(--h1-color);
+        }
+        .auth-section {
+            display: none;
+        }
+        .auth-section.active {
+            display: block;
+        }
+        .auth-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+        .auth-field label {
+            font-size: 9.5pt;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .auth-field input {
+            padding: 9px 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            background: var(--bg-page);
+            color: var(--text-main);
+            font-size: 10pt;
+            outline: none;
+        }
+        .auth-field input:focus {
+            border-color: var(--highlight-border);
+        }
+        .auth-forgot-row {
+            display: flex;
+            justify-content: flex-end;
+            margin: -4px 0 12px;
+        }
+        .auth-link-btn {
+            border: none;
+            background: transparent;
+            padding: 0;
+            color: var(--h1-color);
+            font-size: 9pt;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .auth-btn {
+            width: 100%;
+            height: 38px;
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            font-size: 9.5pt;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .auth-btn.primary {
+            border-color: var(--highlight-border);
+            background: var(--highlight-bg);
+        }
+        .auth-btn:active {
+            background: var(--btn-active-bg);
+        }
+        .auth-status {
+            margin-top: 12px;
+            min-height: 18px;
+            font-size: 9pt;
+            color: var(--text-muted);
+        }
+        .auth-logged-box {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .auth-logged-box.visible {
+            display: flex;
+        }
+        .auth-panels.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <main id="auth-container">
+        <section id="auth-card" class="auth-wrapper" aria-label="Autenticação de usuário">
+            <h1 class="auth-title">Conta na nuvem</h1>
+            <p class="auth-subtitle">Entre ou crie sua conta para sincronizar seus documentos.</p>
+
+            <div id="auth-logged-box" class="auth-logged-box">
+                <div>
+                    <div style="font-size:9pt;color:var(--text-muted);">Conectado como</div>
+                    <strong id="auth-user-email" style="font-size:10.5pt;color:var(--h1-color);"></strong>
+                </div>
+                <button type="button" id="auth-logout-btn" class="auth-btn" style="width:auto;padding:0 14px;">Sair</button>
+            </div>
+
+            <div id="auth-panels" class="auth-panels">
+                <button type="button" id="auth-google-btn" class="auth-google-btn">
+                    Continuar com Google
+                </button>
+
+                <div class="auth-divider">ou use e-mail e senha</div>
+
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" id="tab-login-btn" class="auth-tab-btn active" role="tab" aria-selected="true">Login</button>
+                    <button type="button" id="tab-register-btn" class="auth-tab-btn" role="tab" aria-selected="false">Criar conta</button>
+                </div>
+
+                <!-- ÁREA EXCLUSIVA DE LOGIN -->
+                <form id="login-form" class="auth-section active" novalidate>
+                    <div class="auth-field">
+                        <label for="login-email">E-mail</label>
+                        <input type="email" id="login-email" name="login-email" placeholder="seu@email.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="login-password">Senha</label>
+                        <input type="password" id="login-password" name="login-password" placeholder="Sua senha" autocomplete="current-password" required>
+                    </div>
+
+                    <div class="auth-forgot-row">
+                        <button type="button" id="auth-forgot-btn" class="auth-link-btn">Esqueceu sua senha?</button>
+                    </div>
+
+                    <button type="button" id="auth-login-btn" class="auth-btn primary">Entrar</button>
+                </form>
+
+                <!-- ÁREA EXCLUSIVA DE CRIAÇÃO DE CONTA -->
+                <form id="register-form" class="auth-section" novalidate>
+                    <div class="auth-field">
+                        <label for="register-name">Nome</label>
+                        <input type="text" id="register-name" name="register-name" placeholder="Seu nome completo" autocomplete="name" required>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="register-display-name">Nome de display</label>
+                        <input type="text" id="register-display-name" name="register-display-name" placeholder="Como você quer aparecer" autocomplete="nickname" required>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="register-email">E-mail</label>
+                        <input type="email" id="register-email" name="register-email" placeholder="seu@email.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="register-password">Senha</label>
+                        <input type="password" id="register-password" name="register-password" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" required>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="register-password-confirm">Confirmação</label>
+                        <input type="password" id="register-password-confirm" name="register-password-confirm" placeholder="Repita a senha" autocomplete="new-password" required>
+                    </div>
+
+                    <button type="button" id="auth-register-btn" class="auth-btn primary">Criar conta</button>
+                </form>
+            </div>
+
+            <div id="auth-status" class="auth-status" role="status" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <script src="temas.js"></script>
+    <script type="module" src="auth.js"></script>
+</body>
+</html>
